@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <PackageReference Include="Panfilenok.BencodeNET" Version="1.0.0.10" />
-    <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
+    <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
