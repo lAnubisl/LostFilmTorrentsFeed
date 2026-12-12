@@ -16,13 +16,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Fix SonarQube issues
-        uses: lAnubisl/SonarQubeIssuesAIResolutionAction@v2.0.0
+        uses: lAnubisl/SonarQubeIssuesAIResolutionAction@d8e93ced362477879d7666cfaedf5f0284b2e6fb # v2.0.0
         with:
           sonar_host_url: https://sonarcloud.io
           sonar_project_key: lAnubisl_LostFilmTorrentsFeed
