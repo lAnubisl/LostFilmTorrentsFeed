@@ -1,6 +1,8 @@
 name: Fix SonarQube issues with Copilot
 
 on:
+  schedule:
+    - cron: '37 2 * * 5'
   workflow_dispatch:
     inputs:
       max_issues:
@@ -23,13 +25,13 @@ jobs:
           persist-credentials: false
 
       - name: Fix SonarQube issues
-        uses: lAnubisl/SonarQubeIssuesAIResolutionAction@d8e93ced362477879d7666cfaedf5f0284b2e6fb # v2.0.0
+        uses: lAnubisl/SonarQubeIssuesAIResolutionAction@023ac48ffbc357fe04800cdcaddabe0aa902b1d4 # v2.1.0
         with:
           sonar_host_url: https://sonarcloud.io
           sonar_project_key: lAnubisl_LostFilmTorrentsFeed
           sonar_organization: lanubisl
           sonar_branch: master
-          max_issues: ${{ inputs.max_issues }}
+          max_issues: ${{ inputs.max_issues || '10' }}
           copilot_allow_all_tools: true
           copilot_extra_instructions: |
             Make sure `dotnet build` command reports no errors or failures after the fixes (otherwise fix them).
