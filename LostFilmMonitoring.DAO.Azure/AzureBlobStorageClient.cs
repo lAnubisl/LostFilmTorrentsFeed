@@ -199,10 +199,6 @@ public class AzureBlobStorageClient : IAzureBlobStorageClient
         }
     }
 
-    // Backwards-compatible wrapper that uses the instance token
-    private Task CreateContainerAsync(string containerName)
-        => this.CreateContainerAsync(containerName, this.cancellationToken);
-
     private Task UploadInnerAsync(string containerName, string fileName, Stream content, string contentType, string cacheControl = "no-cache")
         => this.UploadInnerAsync(containerName, fileName, content, contentType, cacheControl, this.cancellationToken);
 
