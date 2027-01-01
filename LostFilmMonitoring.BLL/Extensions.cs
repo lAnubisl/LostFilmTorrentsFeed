@@ -134,7 +134,7 @@ public static class Extensions
         => feedItem.Quality == quality ? feedItem.Link : null;
 
     private static SeriesQualityInfo ParseQualityInfo(FeedItemResponse feedItem, string quality)
-        => new (
+        => new(
             ParseLink(feedItem, quality),
             ParseSeasonNumber(feedItem, quality),
             ParseEpisodeNumber(feedItem, quality));
